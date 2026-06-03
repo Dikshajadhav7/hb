@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BATCAVE RECOVERY PROTOCOL</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Segoe UI,sans-serif;color:#eaf6ff;
+background:
+linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.9)),
+url('https://images.unsplash.com/photo-1514565131-fce0801e5785?q=80&w=1600&auto=format&fit=crop') center/cover fixed;
+}
+.container{max-width:1200px;margin:auto;padding:20px}
+.section,.hero{background:rgba(8,15,25,.75);backdrop-filter:blur(10px);
+border:1px solid rgba(0,170,255,.2);border-radius:20px;padding:25px;margin:25px 0}
+h1,h2{text-align:center;color:#56c7ff;margin-bottom:20px}
+button{
+background:#0b5d8b;color:white;border:none;padding:14px 20px;
+border-radius:12px;cursor:pointer;margin:8px;font-weight:bold
+}
+button:hover{transform:scale(1.05)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:rgba(255,255,255,.05);padding:18px;border-radius:14px;border:1px solid rgba(86,199,255,.2)}
+.flip{perspective:1000px;height:180px}
+.flip-inner{position:relative;width:100%;height:100%;transition:.7s;transform-style:preserve-3d}
+.flip:hover .flip-inner{transform:rotateY(180deg)}
+.front,.back{
+position:absolute;width:100%;height:100%;backface-visibility:hidden;
+display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;border-radius:14px;background:#111f30
+}
+.back{transform:rotateY(180deg)}
+#content{display:none}
+#terminal{white-space:pre-line;color:#8ef}
+#bossBar{height:25px;background:#333;border-radius:20px;overflow:hidden}
+#hp{height:100%;width:100%;background:#29a9ff}
+#easter{display:none}
+.final p{opacity:0;transition:2s}
+@media(max-width:768px){h1{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="hero" id="boot">
+<h1>🦇 BATCAVE RECOVERY PROTOCOL</h1>
+<div id="bootText"></div>
+</div>
+
+<div id="content">
+<div class="hero">
+<h2>IDENTITY: CLASSIFIED</h2>
+<p>ALIAS: BATMAN<br>INTELLIGENCE: EXCESSIVE<br>PROBLEM-SOLVING: ELITE<br>MORALE: TEMPORARILY LOW<br>THREAT LEVEL: SELF-DOUBT<br>MISSION PRIORITY: MAXIMUM</p>
+<br>
+<center><button onclick="window.scrollTo({top:700,behavior:'smooth'})">INITIATE BATCAVE RECOVERY</button></center>
+</div>
+
+<div class="section">
+<h2>BATCOMPUTER DIAGNOSTICS</h2>
+<div id="terminal"></div>
+</div>
+
+<div class="section">
+<h2>DSA APPRECIATION TERMINAL</h2>
+<div class="grid" id="dsa"></div>
+</div>
+
+<div class="section">
+<h2>MATHEMATICAL EVIDENCE</h2>
+<div class="grid" id="math"></div>
+</div>
+
+<div class="section">
+<h2>MULTIVERSE SIMULATOR</h2>
+<center><button onclick="universe()">OPEN RANDOM UNIVERSE</button></center>
+<div id="uni" class="card"></div>
+</div>
+
+<div class="section">
+<h2>HERO CLASSIFICATION SYSTEM</h2>
+<center><button onclick="hero()">ANALYZE HERO PROFILE</button></center>
+<div id="heroRes" class="card"></div>
+</div>
+
+<div class="section">
+<h2>ALFRED'S CONFIDENTIAL FILES</h2>
+<center><button onclick="unlock()">UNLOCK NEXT FILE</button></center>
+<div id="alfred" class="card"></div>
+</div>
+
+<div class="section">
+<h2>FINAL BOSS BATTLE</h2>
+<p>THE NEGATIVE THOUGHTS ALGORITHM</p>
+<div id="bossBar"><div id="hp"></div></div>
+<center>
+<button onclick="attack()">Logic Beam</button>
+<button onclick="attack()">Confidence Boost</button>
+<button onclick="attack()">Recursive Optimism</button>
+<button onclick="attack()">Reality Check</button>
+<button onclick="attack()">Bat‑Signal Strike</button>
+</center>
+<div id="bossText"></div>
+</div>
+
+<div class="section" id="easter">
+<h2>BATCOMPUTER OVERRIDE DETECTED</h2>
+<p>Strength: High<br>Potential: Ridiculous<br>Self-Criticism: Unnecessarily High</p>
+<p><b>Be a little kinder to yourself, Batman.</b></p>
+<p>Someone thinks you're pretty awesome.</p>
+</div>
+
+<div class="section final">
+<h2>FINAL TRANSMISSION</h2>
+<p id="f1">The thing about Batman isn't that he never falls. It's that he gets back up every single time.</p><br>
+<p id="f2">Gotham is proud of you.</p><br>
+<p id="f3">And honestly... someone wanted you to smile today.</p>
+</div>
+</div>
+</div>
+
+<script>
+const bootLines=[
+"ACCESSING BATCOMPUTER...","Scanning Gotham...","Scanning Vigilante Activity...",
+"Detecting Subject...","Loading Classified Data..."
+];
+let i=0;
+const bt=document.getElementById("bootText");
+const t=setInterval(()=>{
+bt.innerHTML+=bootLines[i]+"<br>";
+i++;
+if(i===bootLines.length){
+clearInterval(t);
+setTimeout(()=>document.getElementById("content").style.display="block",1000);
+}
+},900);
+
+const diag=[
+'Analyzing Intelligence... Result: Concerningly high.',
+'Analyzing Coding Skills... Result: Bug population decreasing.',
+'Analyzing Resilience... Result: Batman-level.',
+'Analyzing Potential... Result: System unable to calculate.',
+'Analyzing Kindness... Result: Consistently underrated.',
+'Analyzing Awesomeness... Result: Database overflow.'
+];
+let d=0;
+setInterval(()=>{
+if(d<diag.length){
+document.getElementById("terminal").innerHTML+=diag[d]+"\\n\\n";d++;
+}
+},1200);
+
+const dsa=[
+"If life were a graph, I'd still choose the shortest path if it leads to you.",
+"You solve problems in O(log n), yet somehow occupy O(1) space in my thoughts.",
+"You must be dynamic programming, because every future version of my day improves after talking to you.",
+"Unlike my code, you don't need debugging.",
+"If Gotham had an algorithm, you'd probably optimize it.",
+"You make impossible problems look like easy LeetCode questions.",
+"If I were a binary search, I'd keep looking until I found someone like you.",
+"Even Batman would ask for your solution before deploying to production."
+];
+dsa.forEach((x,n)=>{
+document.getElementById("dsa").innerHTML+=`<div class="flip"><div class="flip-inner"><div class="front">Card ${n+1}</div><div class="back">${x}</div></div></div>`;
+});
+
+const maths=[
+"If my happiness were a function, f(x) increases whenever x = your message.",
+"You must be a prime number. Rare. Valuable. Hard to replace.",
+"My confidence interval suggests there's a 95% chance you're cooler than you think.",
+"If life were optimization, you'd be the global maximum.",
+"Among infinite possibilities, you're still the one my algorithm keeps selecting.",
+"If effort and talent were vectors, yours point in exactly the same direction.",
+"Probability(You Being Awesome) = 99.999999%",
+"Limit(Self-Doubt → 0) when Batman remembers who he is."
+];
+maths.forEach(x=>document.getElementById("math").innerHTML+=`<div class="card">${x}</div>`);
+
+const universes=[
+"Universe 247: You built a billion-dollar startup.",
+"Universe 853: You solved an algorithm nobody else could.",
+"Universe 1402: You finally slept 8 hours.",
+"Universe 3000: Still awesome.",
+"Universe 9999: Batman asks you for career advice.",
+"Universe 404: Low confidence not found.",
+"Universe ∞: Someone is secretly rooting for you more than you realize."
+];
+function universe(){uni.innerHTML=universes[Math.floor(Math.random()*universes.length)]}
+
+const heroes=[
+["Strategist Class","Plans 20 moves ahead."],
+["Engineer Class","Builds solutions before others identify problems."],
+["Detective Class","Overthinks everything but is usually right."],
+["Guardian Class","Protects people without announcing it."],
+["Legendary Class","Extremely rare spawn."],
+["Dark Knight Class","Carries more than people realize."]
+];
+function hero(){
+let h=heroes[Math.floor(Math.random()*heroes.length)];
+heroRes.innerHTML="<h3>"+h[0]+"</h3><p>"+h[1]+"</p>";
+}
+
+const msgs=[
+"Master Wayne, even Batman rests.",
+"You don't have to earn rest.",
+"One difficult day does not define you.",
+"The people who care about you aren't measuring your productivity.",
+"Being tired is not failure.",
+"You are doing better than you think.",
+"Some victories are invisible.",
+"Gotham can survive a few hours without you."
+];
+let m=0;
+function unlock(){
+if(m<msgs.length){alfred.innerHTML=msgs[m++];}
+}
+
+let hp=100;
+function attack(){
+hp-=20;
+if(hp<0) hp=0;
+document.getElementById("hp").style.width=hp+"%";
+if(hp===0){
+bossText.innerHTML="<h3>MISSION COMPLETE</h3>CASE CLOSED<br>VILLAIN DEFEATED<br>GOTHAM STATUS: SAFE<br>BATMAN STATUS: REQUIRES FOOD, WATER, AND SLEEP<br><br>Achievement Unlocked: Made It Through Another Day";
+}
+}
+
+let seq="";
+document.addEventListener("keydown",e=>{
+seq+=(e.key||"").toUpperCase();
+if(seq.includes("BAT")) document.getElementById("easter").style.display="block";
+if(seq.length>10) seq=seq.slice(-10);
+});
+
+setTimeout(()=>f1.style.opacity=1,5000);
+setTimeout(()=>f2.style.opacity=1,8000);
+setTimeout(()=>f3.style.opacity=1,11000);
+</script>
+</body>
+</html>
